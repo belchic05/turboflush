@@ -1,0 +1,65 @@
+<!doctype html><html lang="ru"><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Турбосмыв</title>
+<style>
+*{box-sizing:border-box;user-select:none;touch-action:none}body{margin:0;overflow:hidden;background:#a5e6f4;color:#102852;font: bold 18px Arial,sans-serif}canvas,#ui{position:absolute;inset:0}button{border:none;cursor:pointer;background:white;color:inherit;font:900 18px Arial;padding:12px 19px;border-radius:22px;box-shadow:0 4px #102852;transition:transform .15s}button:hover{transform:translateY(-3px)}button:active{transform:translateY(3px)}
+#menu{position:absolute;left:8%;top:48%;transform:translateY(-50%);font-size:clamp(12px,1.35vw,24px)}
+h1{font:1000 min(10vw,16vh)/.83 'Arial Black',Arial;letter-spacing:-.085em;transform:rotate(-6deg) skew(-9deg);margin:0 0 .45em;color:white;-webkit-text-stroke:.08em #102852;paint-order:stroke fill;text-shadow:0 .065em #102852,0 .09em #102852}
+h1 span{color:#ffdc38;font-size:1.13em} #menu p{text-shadow:0 0 5px white,0 0 9px white} #menu:before{content:"";position:absolute;inset:-45%;background:radial-gradient(ellipse,#efffffdb 20%,transparent 69%);z-index:-1}p{line-height:1.45} .go{background:#ffdf36;box-shadow:0 6px #102852;border:3px solid #102852;font-size:1.4em;font-weight:1000;padding:.65em 1.65em;margin:.4em 0;border-radius:2em}
+#keys{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#102852ed;color:white;border-radius:40px;padding:13px 26px;font-size:clamp(12px,1.25vw,19px)}b{color:#ffe355}
+#top{position:absolute;right:3%;top:4%;display:flex;gap:12px}#hud{position:absolute;top:4%;left:3%;background:#102852;color:white;padding:13px 20px;border-radius:20px;min-width:260px}#bar{height:6px;border-radius:5px;background:#486183;margin-top:8px}#fill{height:100%;background:#46efaf;border-radius:5px}#modal{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(90vw,410px);background:white;border:4px solid;border-radius:34px;text-align:center;padding:24px;box-shadow:0 10px #102852,0 0 0 100vmax #10285277}h2{font-size:32px;margin:6px}
+#note{position:absolute;top:20%;width:100%;text-align:center;font-size:26px;color:white;text-shadow:0 2px 6px #102852}
+#pad{position:absolute;bottom:5%;width:100%;padding:0 5%}#pad button{font-size:26px;margin:4px} [hidden]{display:none!important}
+@media(min-aspect-ratio:1/1) and (max-height:510px){#keys{left:3%;transform:none;padding:7px}#menu{top:43%}}
+@media(max-aspect-ratio:1/1){#menu{top:5%;transform:none;left:7%;font-size:14px}h1{font-size:min(14vw,8vh)}#keys{bottom:2%;padding:10px}#top{right:2%;top:2%;gap:5px}#top button{padding:10px}#hud{min-width:0;font-size:14px;top:2%;padding:10px}#menu p{font-size:12px}}
+#store{margin-left:10px;font-size:1.05em;padding:1em 1.25em;border:2px solid}
+#shop{position:absolute;inset:0;background:#0c1a47ab;display:grid;place-items:center;z-index:5}
+#panel{width:min(94%,470px);padding:20px;border:3px solid #102852;border-radius:26px;background:#f1fcff;box-shadow:0 6px #102852;max-height:92dvh;overflow:auto}
+#panel,#panel *{touch-action:pan-y}
+#wallet{float:right;background:#ffdb34;border-radius:16px;padding:7px 12px}
+#wares>div{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-top:1px solid #c8dce9;font-size:16px}
+small{display:block;font-size:12px;margin-top:5px}
+#wares small{color:#496582}#wares button{background:#ffde36;font-size:15px;min-width:80px;padding:12px 8px}#wares button:disabled{background:#dce7eb;color:#597286;box-shadow:none}
+#panel h2{font-size:25px}#close{background:#102852;color:white;width:100%;margin-top:8px}
+#pad{bottom:max(4%,env(safe-area-inset-bottom));pointer-events:none}
+#pad button{pointer-events:auto;background:#ffffffc9;border:2px solid;width:62px;height:60px;padding:0}
+#top,#hud{top:max(3%,env(safe-area-inset-top))}
+#hud{font-size:16px}
+#note{pointer-events:none}
+@media(max-width:600px){#menu{font-size:13px}#hud{font-size:13px;max-width:65%;padding:10px 12px}#top button{font-size:16px;min-width:42px}#menu p{margin:8px 0}#store{margin-left:6px}#note{font-size:20px}#keys{font-size:11px}}
+@media(max-height:520px){#menu{font-size:11px;left:5%}#menu p{margin:6px 0}#modal{padding:10px;font-size:14px}#pad button{width:50px;height:46px}#hud{font-size:13px;min-width:0;padding:8px 12px}#top button{padding:9px 14px}#note{top:8%;font-size:17px}}
+#shop{background:transparent;display:flex;align-items:center;justify-content:flex-start;padding:3vw}
+#panel{width:min(43vw,415px);background:#f4fcffef;padding:15px}
+#wares{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+#panel button{padding:10px 4px;font-size:14px;box-shadow:none;border:2px solid #d5e5ee;border-radius:13px}
+#panel .active{background:#ffdf36;border-color:#102852}
+#panel .chosen:before{content:'✓ '}
+#panel nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#panel #buy{width:63%;background:#21edb5;border-color:#102852}
+#panel #buy:disabled{background:#cfdee8;color:#496282}
+#panel #close{width:34%;margin:0}
+#pad button{width:min(15vw,60px)}
+#keys{max-width:97vw}
+@media(max-aspect-ratio:1/1){#shop{align-items:flex-end;justify-content:center}#panel{width:min(97vw,440px);max-height:49dvh;padding:12px}#panel button{padding:7px 3px;font-size:13px}#wares{gap:5px;margin:7px 0}#keys{font-size:10px}}
+@media(max-height:500px){#panel button{padding:6px 3px;font-size:12px}#panel{padding:10px}#wares{margin:8px 0;gap:5px}}
+
+#wares button:not(.active){background:white;color:#243456}#wares button.active{border:2px solid #102852;background:#ffdd37}#panel button{cursor:pointer}
+#modal{max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}
+#modal,#modal *{touch-action:pan-y}
+#offer{background:#e5f6ff;padding:15px;border-radius:20px;margin:12px auto;font-size:15px;line-height:1.35}
+#offer strong{display:block;color:#094d8c;font-size:19px;margin-bottom:6px}
+#offer a{display:block;text-decoration:none;background:#006bb6;color:white;border-radius:24px;padding:13px 4px;margin:12px 0 8px}
+#offer small{font-weight:500;font-size:13px}
+#modal.special #again,#modal.special #home{font-size:15px;margin:4px;padding:11px 14px;border:0;box-shadow:none;background:#edf2f8}
+#modal.special br:not(#result br){display:none}
+#modal.special #result{margin:6px 0;font-size:15px}
+@media(max-height:520px){#modal.special{width:min(94vw,680px);display:grid;grid-template-columns:42% 58%;align-items:center}#offer{grid-column:2;grid-row:1/5;margin:0}#modal.special h2{font-size:22px}}
+</style>
+<meta name="description" content="Турбосмыв — бесконечная 3D-гонка. Лови джетпак, меняй машины и ставь рекорды!">
+<script>if(/tgWebAppVersion|tgWebAppPlatform/.test(location.hash)){let sdk=document.createElement('script');sdk.src='https://telegram.org/js/telegram-web-app.js?65';sdk.onload=()=>window.dispatchEvent(new Event('tgReady'));document.head.append(sdk)}</script>
+</head><body><canvas id="screen"></canvas><div id="ui">
+<div id="menu"><h1>ТУРБО<br><span>СМЫВ</span></h1><p>Беги без финиша. Собирай монеты.<br>Лови Mr. Proper, чтобы сесть за руль!</p><button class="go" id="start">ИГРАТЬ ▶</button><button id="store">Магазин</button><p id="best"></p></div>
+<div id="keys"><b>← →</b> &nbsp; Смена полосы　 <b>Пробел</b> &nbsp; Прыжок　<b>↓</b> Подкат　 <b>Esc</b> &nbsp; Пауза</div>
+<div id="hud" hidden><div id="stats"></div><div id="bar"><div id="fill"></div></div></div>
+<div id="top"><button id="sound" aria-label="Звук">🔊</button><button id="pause" hidden>Ⅱ</button></div>
+<div id="note"></div><div id="pad" hidden><button id="left">←</button><button id="right">→</button><button id="down" style="float:right">↓</button><button id="up" style="float:right">↑</button></div>
+<div id="modal" hidden><h2 id="title"></h2><p id="result"></p><div id="offer" hidden><strong>Ещё одна жизнь</strong>Подпишись на канал @walopai, чтобы продолжить этот забег.<a id="telegram" target="_blank" rel="noopener noreferrer" href="https://t.me/walopai">Перейти в Telegram и получить жизнь</a><small>Предложение появится только один раз в этом браузере. Достаточно перейти по ссылке. Подписку не проверяем.</small></div><button class="go" id="again"></button><br><br><button id="home">В меню</button></div></div>
+<div id="shop" hidden><div id="panel"><div id="wallet"></div><h2>Гараж</h2><nav><button id="cat0">Герой</button><button id="cat1">Машина</button></nav><div id="wares"></div><button id="buy"></button> <button id="close">Назад</button></div></div><script src="./three.min.js"></script><script src="./game.js"></script></body></html>
